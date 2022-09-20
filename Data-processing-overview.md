@@ -32,6 +32,25 @@ ARGA uses the `livingatlas` set of pipeline processes, found at https://github.c
 
 The intermediate outputs of the processing are AVRO files, which can be viewed (as JSON) using the `avro-tools` utility (see README). The final `solr` step adds records to the SOLR index, which can be viewed via its web interface. 
 
+ARGA-specific config - save to `configs/la-pipelines-local.yaml`:
+
+```yaml
+index:
+  includeSensitiveData: false
+  includeImages: false
+collectory:
+  httpHeaders:
+    Authorization: xxxxx-xxxx-xxxx-xxxx
+alaNameMatch:
+  wsUrl: https://namematching-ws.ala.org.au
+  timeoutSec: 100
+  retryConfig:
+    maxAttempts: 5
+    initialIntervalMillis: 5000
+```
+
+Note the `Authorization` needs to be obtained (Slack Nick). 
+
 Code snippet to run the ARGA pipelines
 
 ```bash
