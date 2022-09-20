@@ -1,0 +1,55 @@
+## How to process Darwin Core (DwC) data from CSV to SOLR index using GBIF/ALA Pipelines
+
+Each data "source" requires an entry in the [ALA Collections application](https://collections-test.ala.org.au/public/datasets) (metadata store - aka Collectory). When a new `data resource` is minted, it gets a unique ID in the form of `dr12345` (see example for [BPA Portal](https://collections-test.ala.org.au/public/showDataResource/dr18544)). This ID is then used throughout the processing as the "key" for this dataset.
+
+### DwC to DwCA conversion
+
+To convert a plain CSV DwC file to a Darwin Core Archive file (DwCA), the [`preingestion`](https://github.com/AtlasOfLivingAustralia/preingestion/tree/develop) Python module is used. The output is a ZIP file containing 3 or more files:
+
+- `eml.xml` - metadata about the dataset, info is pulled in from the collectory
+- `meta.xml` - metadata about the DwC data, has URIs for field headings in the CSV file and contains relational information when multiple CSV files are provided
+- `occurrence.csv` - DwC CSV file (can also be a TSV if specified in meta.xml)
+
+Example Python script to perform this conversion, where the input CSV file has been saved in `/data/arga-data/bpa_export.csv`.
+
+```python
+from dwca import DwcaHandler
+from dwca import CsvFileType
+
+data_resource = "dr18544"
+core_file = CsvFileType(files=['/data/arga-data/bpa_export.csv'], type='occurrence')
+DwcaHandler.create_dwca(dr=data_resource, core_csv=core_file,
+                        output_dwca_path=f"/data/biocache-load/{data_resource}/{data_resource}.zip", use_chunking=False)
+
+# Copy over to server via:
+# rsync -avz --progress /data/biocache-load/dr18544 dos009@nectar-arga-dev-1.ala.org.au:"/data/biocache-load/dr18544/"
+
+```
+
+## Pipelines processing
+
+ARGA uses the `livingatlas` set of pipeline processes, found at https://github.com/gbif/pipelines/tree/dev/livingatlas. The README file has all the information needed to run the processing on a local development machine.
+
+The intermediate outputs of the processing are AVRO files, which can be viewed (as JSON) using the `avro-tools` utility (see README). The final `solr` step adds records to the SOLR index, which can be viewed via its web interface. 
+
+Code snippet to run the ARGA pipelines
+
+```bash
+cd scripts
+# set shell variable for dataset - dr18509  dr18541  dr18544
+# DR="dr18509  dr18541  dr18544"
+DR=dr18509
+./la-pipelines dwca-avro $DR && ./la-pipelines interpret $DR --embedded && ./la-pipelines uuid $DR --embedded && ./la-pipelines index $DR --embedded && ./la-pipelines sample $DR --embedded  && ./la-pipelines solr $DR --embedded
+```
+
+Checking AVRO files 
+
+```
+ avro-tools tojson ./occurrence/location/interpret-1663602980-00000-of-00008.avro | jq '. | select(.country=="Australia")' | more
+```
+
+Some example SOLR queries
+
+- https://nectar-arga-dev-1.ala.org.au/api/select?q=*:* - view all docs
+- https://nectar-arga-dev-1.ala.org.au/api/select?q=dataResourceUid:dr18509 - view records for one dataset
+- https://nectar-arga-dev-1.ala.org.au/api/select?q=*:*&facet=true&facet.field=matchType&rows=0 - view facet for `matchType`
