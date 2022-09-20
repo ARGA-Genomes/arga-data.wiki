@@ -2,7 +2,7 @@
 
 Each data "source" requires an entry in the [ALA Collections application](https://collections-test.ala.org.au/public/datasets) (metadata store - aka Collectory). When a new `data resource` is minted, it gets a unique ID in the form of `dr12345` (see example for [BPA Portal](https://collections-test.ala.org.au/public/showDataResource/dr18544)). This ID is then used throughout the processing as the "key" for this dataset.
 
-### DwC to DwCA conversion
+## DwC to DwCA conversion
 
 To convert a plain CSV DwC file to a Darwin Core Archive file (DwCA), the [`preingestion`](https://github.com/AtlasOfLivingAustralia/preingestion/tree/develop) Python module is used. The output is a ZIP file containing 3 or more files:
 
