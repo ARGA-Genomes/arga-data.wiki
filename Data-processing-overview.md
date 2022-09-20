@@ -49,7 +49,7 @@ alaNameMatch:
     initialIntervalMillis: 5000
 ```
 
-Note the `Authorization` needs to be obtained (Slack Nick). 
+Note the `Authorization` key needs to be obtained (Slack Nick). 
 
 Code snippet to run the ARGA pipelines
 
