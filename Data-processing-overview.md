@@ -28,7 +28,7 @@ DwcaHandler.create_dwca(dr=data_resource, core_csv=core_file,
 
 ## Pipelines processing
 
-ARGA uses the `livingatlas` set of pipeline processes, found at https://github.com/gbif/pipelines/tree/dev/livingatlas. The README file has all the information needed to run the processing on a local development machine.
+ARGA uses the `livingatlas` set of pipeline processes, found at https://github.com/gbif/pipelines/tree/dev/livingatlas. The [README](https://github.com/gbif/pipelines/blob/dev/livingatlas/README.md) file has all the information needed to run the processing on a local development machine.
 
 The intermediate outputs of the processing are AVRO files, which can be viewed (as JSON) using the `avro-tools` utility (see README). The final `solr` step adds records to the SOLR index, which can be viewed via its web interface. 
 
