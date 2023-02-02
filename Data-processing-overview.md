@@ -69,6 +69,7 @@ Checking AVRO files
 
 Some example SOLR queries
 
-- https://nectar-arga-dev-1.ala.org.au/api/select?q=*:* - view all docs
-- https://nectar-arga-dev-1.ala.org.au/api/select?q=dataResourceUid:dr18509 - view records for one dataset
-- https://nectar-arga-dev-1.ala.org.au/api/select?q=*:*&facet=true&facet.field=matchType&rows=0 - view facet for `matchType`
+- [https://nectar-arga-dev-4.ala.org.au/api/select?q=*:*](https://nectar-arga-dev-4.ala.org.au/api/select?q=*:*) - view all docs
+- https://nectar-arga-dev-4.ala.org.au/api/select?q=dataResourceUid:dr18509 - view records for one dataset
+- https://nectar-arga-dev-4.ala.org.au/api/select?q=*:*&facet=true&facet.field=matchType&rows=0 - view facet for `matchType`
+- https://nectar-arga-dev-4.ala.org.au/api/get?id=1fbe4731-4ef1-4197-99ad-2c7dba1f892f - view a document
