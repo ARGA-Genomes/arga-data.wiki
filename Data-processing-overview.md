@@ -75,3 +75,33 @@ Some example SOLR queries
 - [`https://nectar-arga-dev-4.ala.org.au/api/select?q=dataResourceUid:dr18509`](https://nectar-arga-dev-4.ala.org.au/api/select?q=dataResourceUid:dr18509) - view records for one dataset
 - [`https://nectar-arga-dev-4.ala.org.au/api/select?q=*:*&facet=true&facet.field=matchType&rows=0`](https://nectar-arga-dev-4.ala.org.au/api/select?q=*:*&facet=true&facet.field=matchType&rows=0) - view facet for `matchType`
 - [`https://nectar-arga-dev-4.ala.org.au/api/get?id=1fbe4731-4ef1-4197-99ad-2c7dba1f892f`](https://nectar-arga-dev-4.ala.org.au/api/get?id=1fbe4731-4ef1-4197-99ad-2c7dba1f892f) - view a document
+
+## Processing data on Nectar server
+
+The test server https://nectar-arga-dev-4.ala.org.au/ is where SOLR is running but is also the place where new data is ingested via Pipelines. The process is roughly"
+
+1. Extract `DwC` CSV files on a local computer and convert to `DwCA` via the `preingestion` script
+2. Copy the resulting file to the server via the command:
+```sh
+rsync -avz --progress /data/biocache-load/dr18544 username@nectar-arga-dev-4.ala.org.au:"/data/biocache-load/dr18544/"
+```
+where `username` is your login name for the server
+
+3. login to the server via ssh and cd to the `pipelines` directory:
+```sh
+ssh username@nectar-arga-dev-4.ala.org.au
+cd /data/pipelines/livingatlas/
+```
+
+4. Follow the instructions at https://github.com/gbif/pipelines/tree/master/livingatlas to setup and ingest a dataset. I usually do the following:
+```sh
+cd scripts
+DR=dr18509 # set ENV variable for dataset ID
+/la-pipelines dwca-avro $DR && ./la-pipelines interpret $DR --embedded && ./la-pipelines uuid $DR --embedded && ./la-pipelines index $DR --embedded && ./la-pipelines sample $DR --embedded && ./la-pipelines solr $DR --embedded
+```
+This can take a while to run so sometimes I run it inside a `screen` command so that if my Mac goes to sleep it doesn't interrupt the process. If any of the commands error, you'll need to debug the output to see why. Assuming its all worked as expected, you should this output at the end:
+```sh
+05-Apr 15:50:34 [LA-PIPELINES] [dr18541] [INFO] END SOLR of dr18541 in [spark-embedded], took 12 minutes and 2 seconds.
+```
+
+5. Check the SOLR index or the React demo app to confirm the data was indexed (exercise for the reader).
