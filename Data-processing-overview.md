@@ -1,6 +1,8 @@
 ## How to process Darwin Core (DwC) data from CSV to SOLR index using GBIF/ALA Pipelines
 
-Each data "source" requires an entry in the [ALA Collections application](https://collections-test.ala.org.au/public/datasets) (metadata store - aka Collectory). When a new `data resource` is minted, it gets a unique ID in the form of `dr12345` (see example for [BPA Portal](https://collections-test.ala.org.au/public/showDataResource/dr18544)). This ID is then used throughout the processing as the "key" for this dataset.
+Each data "source" requires an entry in the [ALA Collections application](https://collections-test.ala.org.au/public/datasets) (metadata store - aka Collectory). When a new `data resource` is minted, it gets a unique ID in the form of `dr12345` (see example for [BPA Portal](https://collections-test.ala.org.au/public/showDataResource/dr18544)). This ID is then used throughout the processing as the "key" for this dataset. 
+
+Therefore any new datasets must first have a metadata ID assigned by creating a new entry in collections.ala.org.au (or collections-test.ala.org.au for testing and non-production loading). Matt can give you access to allow the creation of new entries via https://collections-test.ala.org.au/admin. Use an [existing ARGA dataset](https://collections-test.ala.org.au/public/show/dr18509) as a template.
 
 ## DwC to DwCA conversion
 
