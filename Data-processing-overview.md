@@ -80,7 +80,7 @@ Some example SOLR queries
 
 The test server https://nectar-arga-dev-4.ala.org.au/ is where SOLR is running but is also the place where new data is ingested via Pipelines. The process is roughly"
 
-1. Extract `DwC` CSV files on a local computer and convert to `DwCA` via the `preingestion` script
+1. Extract `DwC` CSV files on a local computer and convert to `DwCA` via the `preingestion` [script](https://github.com/ARGA-Genomes/arga-data/wiki/Data-processing-overview#dwc-to-dwca-conversion)
 2. Copy the resulting file to the server via the command:
 ```sh
 rsync -avz --progress /data/biocache-load/dr18544 username@nectar-arga-dev-4.ala.org.au:"/data/biocache-load/dr18544/"
