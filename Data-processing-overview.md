@@ -6,7 +6,7 @@ Therefore any new datasets must first have a metadata ID assigned by creating a 
 
 ## DwC to DwCA conversion
 
-To convert a plain CSV DwC file to a [Darwin Core Archive](https://en.wikipedia.org/wiki/Darwin_Core_Archive) file (DwCA), the [`preingestion`](https://github.com/AtlasOfLivingAustralia/preingestion/tree/develop) Python module is used. The output is a ZIP file containing 3 or more files:
+To convert a plain CSV DwC file to a [Darwin Core Archive](https://en.wikipedia.org/wiki/Darwin_Core_Archive) file (DwCA), the [`preingestion`](https://github.com/AtlasOfLivingAustralia/preingestion/tree/feature/arga) Python module is used (note the use of the `arga` branch). The output is a ZIP file containing 3 or more files:
 
 - `eml.xml` - metadata about the dataset, info is pulled in from the collectory
 - `meta.xml` - metadata about the DwC data, has URIs for field headings in the CSV file and contains relational information when multiple CSV files are provided
