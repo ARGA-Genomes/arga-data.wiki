@@ -1,3 +1,3 @@
 Welcome to the arga-data wiki!
 
-- [Data processing overview](Data-processing-overview)
+- The data processing guide page has moved to the Resources repo wiki: https://github.com/ARGA-Genomes/Resources/wiki/Data-processing-guide
