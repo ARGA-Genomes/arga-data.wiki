@@ -38,7 +38,7 @@ ARGA-specific config - save to `configs/la-pipelines-local.yaml`:
 
 ```yaml
 index:
-  includeSensitiveData: false
+  includeSensitiveDataChecks: false
   includeImages: false
 collectory:
   httpHeaders:
